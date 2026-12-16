@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Liên Hệ</title>
+  <script src="../js/user.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+
+  <style>
+
+/* ===== Menu ☰ trên điện thoại ===== */
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.nav-burger { display: none; }
+
+@media (max-width: 860px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 8px 14px;
+    position: relative;
+  }
+
+  .nav-brand { font-size: 18px; }
+
+  .nav-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 26px;
+    line-height: 1;
+    color: #5C4A3A;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-burger::before { content: "\2630"; }
+  .nav-toggle:checked + .nav-burger::before { content: "\2715"; }
+  .nav-burger:hover { background-color: #F5EDE4; }
+  .nav-toggle:focus-visible + .nav-burger { outline: 3px solid #D4B89A; }
+
+  .nav-links,
+  .login-bar { display: none; width: 100%; }
+
+  .nav-toggle:checked ~ .nav-links,
+  .nav-toggle:checked ~ .login-bar { display: flex; }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 6px;
+    border-top: 1px solid #D4B89A;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    font-size: 15px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(212, 184, 154, 0.6);
+  }
+
+  .login-bar {
+    justify-self: auto;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  input:not([type="radio"]):not([type="checkbox"]),
+  select,
+  textarea { font-size: 16px !important; }
+}
+
+body {
+  background-color: #FAF6F1;
+  color: #5C4A3A;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+nav {
+  background-color: #E8D5C4;
+  padding: 14px 28px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #D4B89A;
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #5C4A3A;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.spacer { width: 200px; }
+
+nav a {
+  color: #5C4A3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.nav-user span {
+  color: #5C4A3A;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+nav a:hover, nav a.active {
+  background-color: #F5EDE4;
+}
+
+.page-title {
+  text-align: center;
+  padding: 36px 20px 10px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #6B4F4F;
+  border-bottom: 3px solid #F7C5CC;
+  margin: 0 28px 28px;      /* đường kẻ chạy suốt chiều ngang, giống trang Sản phẩm */
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  gap: 40px;
+  padding: 40px 60px 60px;
+  align-items: flex-start;
+}
+
+.contact-info {
+  width: 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info h3 {
+  font-size: 17px;
+  font-weight: bold;
+  color: #6B4F4F;
+  margin-bottom: 4px;
+ 
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #F7C5CC;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.info-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.info-item p {
+  margin: 0;
+  font-size: 14px;
+  color: #6B4F4F;
+}
+
+.info-item .label {
+  font-weight: bold;
+  font-size: 13px;
+  color: #a07070;
+  margin-bottom: 2px;
+}
+
+.contact-form {
+  width: 62%;
+  background: #fff;
+  border: 1px solid #F7C5CC;
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.contact-form h3 {
+  font-size: 17px;
+  font-weight: bold;
+  color: #6B4F4F;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #a07070;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #F7C5CC;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #6B4F4F;
+  background: #FFF8F5;
+  outline: none;
+  transition: border 0.2s;
+  font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #e8a8b0;
+  background: #fff;
+}
+
+.form-group textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 11px;
+  background-color: #E8D5C4;
+  border: none;
+  border-radius: 8px;
+  color: #6B4F4F;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.btn-submit:hover { background-color: #F5EDE4; }
+
+footer {
+  background-color: #E8D5C4;
+  border-top: 3px solid #D4B89A;
+  margin-top: auto;
+}
+
+.footer-inner {
+  padding: 20px 28px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-brand { font-weight: bold; font-size: 17px; color: #5C4A3A; margin-bottom: 4px; }
+.footer-sub { font-size: 12px; color: #9C8070; }
+.footer-links { display: flex; gap: 16px; align-items: center; }
+.footer-links a { color: #5C4A3A; text-decoration: none; font-size: 13px; }
+.footer-links a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  background-color: #D4B89A;
+  padding: 8px 28px;
+  font-size: 12px;
+  color: #5C4A3A;
+  text-align: center;
+}
+
+/* Máy tính bảng: 769px - 991px -> 3 cột */
+@media (min-width: 769px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+ 
+/* Máy tính: từ 992px -> 4 cột */
+@media (min-width: 992px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  nav { padding: 12px 20px; }
+  .nav-brand { font-size: 1.25rem; }
+  .nav-links a { font-size: 0.875rem; padding: 6px 10px; }
+  .login-bar { font-size: 0.8rem; }
+
+  .deco { gap: 16px; padding: 16px 20px 32px; }
+  .deco figure img { height: 200px; }
+}
+
+@media (max-width: 768px) {
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .nav-brand {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    /* Mặc định ẩn menu trên điện thoại */
+    display: none;
+    position: static;
+    transform: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0;
+  }
+
+  /* Chỉ hiện menu khi checkbox được bật */
+  .nav-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .nav-user {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+
+  .container {
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 20px;
+  }
+
+  .contact-info {
+    width: 100%;
+  }
+
+  .info-item {
+    width: 100%;
+  }
+
+  .contact-form {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+
+/* ===== Sửa vị trí thông tin tài khoản trên điện thoại ===== */
+@media (max-width: 860px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Ẩn menu và thông tin tài khoản khi chưa mở */
+  .nav-links,
+  .nav-user {
+    display: none;
+    width: 100%;
+  }
+
+  /* Khi mở hamburger, hiển thị menu */
+  .nav-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+  /* Hiển thị tài khoản ngay bên dưới các mục menu */
+  .nav-toggle:checked ~ .nav-user {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    font-size: 15px;
+    border-top: 1px solid #D4B89A;
+  }
+
+  .nav-user a {
+    padding: 0;
+    font-size: 15px;
+  }
+}
+  </style>
+  <link rel="stylesheet" href="../css/style-nav.css">
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<nav>
+  <a class="nav-brand" href="../index.html">🌸 Tiệm của Bơ</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Mở hoặc đóng menu">
+   <label for="nav-toggle" class="nav-burger" aria-hidden="true"></label>
+
+  <div class="nav-links">
+    <a href="../index.html">Trang Chủ</a>
+    <a href="gioi-thieu.html">Giới Thiệu</a>
+    <a href="san-pham.html">Sản Phẩm</a>
+  
+    <a href="lien-he.html" class="active">Liên Hệ</a>
+  </div>
+  <div class="nav-user"></div>
+</nav>
+
+<h2 class="page-title">Liên Hệ</h2>
+
+<div class="container">
+  <div class="contact-info">
+    <h3>Thông tin liên hệ</h3>
+
+    <div class="info-item">
+      <img src="../assets/vitri.png" alt="Địa chỉ">
+      <div>
+        <p class="label">Địa chỉ</p>
+        <p>126 Nguyễn Thiện Thành, Phường Hòa Thuận, Vĩnh Long</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <img src="../assets/dien.jpg" alt="Điện thoại">
+      <div>
+        <p class="label">Điện thoại</p>
+        <p>0945 913 791</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <img src="../assets/thu.webp" alt="Email">
+      <div>
+        <p class="label">Email</p>
+        <p>vud8967@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3>Gửi tin nhắn cho chúng tôi</h3>
+    <form id="frmContact">
+      <div class="form-group">
+        <label for="txtHoTen">Họ và tên</label>
+        <input type="text" id="txtHoTen" name="txtHoTen" placeholder="Nguyễn Văn A">
+      </div>
+      <div class="form-group">
+        <label for="txtEmail">Email</label>
+        <input type="email" id="txtEmail" name="txtEmail" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label for="txtDT">Số điện thoại</label>
+        <input type="number" id="txtDT" name="txtDT" placeholder="0912 345 678">
+      </div>
+      <div class="form-group">
+        <label for="txtND">Nội dung</label>
+        <textarea id="txtND" name="txtND" placeholder="Nội dung cần hỗ trợ..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Gửi tin nhắn</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Đưa "Xin chào / Đăng xuất" sang khung bên phải (.nav-user)
+  (function () {
+    var links = document.querySelector(".nav-links");
+    var box = document.querySelector(".nav-user");
+    var soMucGoc = links.children.length; // 4 mục menu gốc
+    function chuyen() {
+      while (links.children.length > soMucGoc) {
+        box.appendChild(links.children[soMucGoc]);
+      }
+    }
+    new MutationObserver(chuyen).observe(links, { childList: true });
+    if (typeof UserLib !== "undefined") UserLib.renderNavUser();
+    chuyen();
+  })();
+
+  document.getElementById("frmContact").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const hoTen = document.getElementById("txtHoTen").value.trim();
+    const email = document.getElementById("txtEmail").value.trim();
+    const dt = document.getElementById("txtDT").value.trim();
+    const nd = document.getElementById("txtND").value.trim();
+
+    if (!hoTen || !email || !dt || !nd) {
+      alert("Vui lòng điền đầy đủ thông tin!");
+      return;
+    }
+
+    alert("Gửi tin nhắn thành công! Chúng tôi sẽ liên hệ lại với bạn sớm nhất.");
+    this.reset();
+  });
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🌸 Tiệm của Bơ</div>
+      <div class="footer-sub">Mang vẻ đẹp vào không gian sống của bạn</div>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Trang Chủ</a>
+	<a href="gioi-thieu.html">Giới Thiệu</a>
+      <a href="san-pham.html">Sản Phẩm</a>
+      <a href="lien-he.html">Liên Hệ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">Tiệm Của Bơ @2026</div>
+</footer>
+
+</body>
+</html>

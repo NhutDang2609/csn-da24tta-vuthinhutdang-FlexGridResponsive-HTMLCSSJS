@@ -1,0 +1,323 @@
+body {
+  background-color: #FAF6F1;
+  color: #5C4A3A;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+nav {
+  background-color: #E8D5C4;
+  padding: 14px 28px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #D4B89A;
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #5C4A3A;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Khung "Xin chào / Đăng xuất" nằm sát góc phải, hai mục cùng một hàng, cùng kiểu */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.nav-user span {
+  color: #5C4A3A;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 14px;
+}
+
+.spacer { width: 200px; }
+
+nav a {
+  color: #5C4A3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+nav a:hover, nav a.active {
+  background-color: #F5EDE4;
+}
+
+.container {
+  flex: 1 0 auto;          /* đẩy chân trang xuống đáy khi nội dung ngắn */
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+#p-desc { overflow-wrap: anywhere; }
+
+/* ===== Bố cục trang chi tiết: CSS Grid, mobile-first ===== */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;          /* điện thoại: ảnh rồi đến thông tin */
+  gap: 24px;
+  align-items: start;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .detail-layout { grid-template-columns: 5fr 7fr; }   /* ảnh 5/12, thông tin 7/12 */
+}
+
+.detail-info {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Hai nút xếp hàng ngang bằng Flexbox */
+.detail-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#p-image {
+  border: 2px solid #F7C5CC;
+  border-radius: 10px;
+}
+
+#p-name {
+  color: #6B4F4F !important;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+#p-price {
+  color: #c0636b !important;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+#p-description {
+  color: #6B4F4F;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.btn-danger {
+  background-color: #e07070;
+  border: none;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover {
+  background-color: #c05555;
+}
+
+.btn-success {
+  background-color: #E8D5C4;
+  border: none;
+  color: #6B4F4F;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s;
+}
+
+.btn-success:hover {
+  background-color: #F5EDE4;
+}
+
+/* ===== 7. Footer (Flexbox) ===== */
+footer {
+  background-color: #E8D5C4;
+  border-top: 3px solid #D4B89A;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 28px 14px;
+}
+
+.footer-brand {
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.footer-sub {
+  font-size: 0.75rem;
+  color: #9C8070;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.footer-links a {
+  color: #5C4A3A;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.footer-links a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  background-color: #D4B89A;
+  padding: 8px 28px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ===== 8. Responsive ===== */
+
+/* Máy tính bảng */
+@media (max-width: 1024px) {
+  nav { padding: 12px 20px; }
+  .nav-brand { font-size: 1.25rem; }
+  .nav-links a { font-size: 0.875rem; padding: 6px 10px; }
+  .login-bar { font-size: 0.8rem; }
+
+  .deco { gap: 16px; padding: 16px 20px 32px; }
+  .deco figure img { height: 200px; }
+}
+
+/* Điện thoại */
+@media (max-width: 768px) {
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .nav-brand {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .nav-user {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+
+  /* Ảnh: tỷ lệ 4:3, tối đa 420px cao (ghi đè chiều cao 350px khai báo trong HTML) */
+  #p-image {
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    max-height: 420px;
+  }
+
+  #p-name {
+    font-size: 18px;
+  }
+
+  #p-price {
+    font-size: 15px;
+  }
+
+  .detail-actions {
+    flex-direction: column;
+  }
+
+  .btn-danger,
+  .btn-success {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Giỏ hàng: nút tròn nổi ở góc dưới bên phải (vùng ngón cái dễ chạm) */
+  .cart-fab {
+    top: auto !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 16px !important;
+  }
+
+  .cart-fab > div:first-child {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px !important;
+  }
+
+  /* Hộp giỏ hàng mở lên phía trên nút, rộng theo màn hình */
+  #popup {
+    top: auto !important;
+    bottom: 64px;
+    right: 0 !important;
+    margin-top: 0 !important;
+    width: min(88vw, 340px) !important;
+    max-height: 65vh !important;
+  }
+
+  .btn-danger,
+  .btn-success {
+    min-height: 44px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 576px) {
+  .container { margin: 20px auto; padding: 0 12px 84px; }   /* chừa chỗ cho nút giỏ hàng nổi */
+  .detail-info { padding: 16px; }
+}

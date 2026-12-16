@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+  <title>Trang Chủ - Tiệm của Bơ</title>
+  <style>
+/* ===== 1. Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== 2. Khung trang (Flexbox) ===== */
+body {
+  background-color: #FAF6F1;
+  color: #5C4A3A;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+.top-bar {
+  background-color: #EDE0D4;
+  height: 4px;
+}
+
+/* ===== 3. Thanh điều hướng (Grid 3 cột) ===== */
+nav {
+  background-color: #E8D5C4;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #D4B89A;
+}
+
+ .nav-brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #5C4A3A;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-links a {
+  color: #5C4A3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: #F5EDE4;
+}
+
+.login-bar {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.login-bar img { width: 24px; height: 24px; }
+
+.login-bar a {
+  color: #5C4A3A;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-bar a:hover { text-decoration: underline; }
+
+/* ===== 3b. Thanh tìm kiếm ===== */
+.search-box {
+  background-color: #F5EDE4;
+  padding: 14px 20px;
+  border-bottom: 1px solid #E8D5C4;
+}
+
+.search-form {
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+}
+
+.search-form input[type="search"] {
+  flex: 1;
+  padding: 10px 18px;
+  border: 1px solid #D4B89A;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #5C4A3A;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-form input[type="search"]:focus {
+  border-color: #B89572;
+  box-shadow: 0 0 0 3px rgba(212, 184, 154, 0.35);
+}
+
+.search-form button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background-color: #D4B89A;
+  color: #5C4A3A;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.search-form button:hover { background-color: #C9A885; }
+
+/* Gợi ý kết quả khi đang gõ */
+.search-suggest {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: #fff;
+  border: 1px solid #D4B89A;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(92, 74, 58, 0.18);
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.sg-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  color: #5C4A3A;
+  text-decoration: none;
+  border-bottom: 1px solid #F1E7DC;
+}
+
+.sg-item:hover { background-color: #FAF6F1; }
+
+.sg-item img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.sg-name {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.sg-price {
+  font-size: 0.85rem;
+  color: #c0392b;
+  white-space: nowrap;
+}
+
+.sg-more,
+.sg-empty {
+  display: block;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #9C8070;
+  text-decoration: none;
+}
+
+.sg-more { font-weight: bold; color: #5C4A3A; }
+.sg-more:hover { background-color: #FAF6F1; }
+
+/* ===== 4. Banner ảnh chạy ===== */
+.slider {
+  width: 100%;
+  height: clamp(200px, 35vw, 420px);
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  animation: slide 15s infinite;
+}
+
+.slides img {
+  flex: 0 0 33.333%;
+  width: 33.333%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes slide {
+  0%,  30% { transform: translateX(0); }
+  33%, 63% { transform: translateX(-33.333%); }
+  66%, 96% { transform: translateX(-66.666%); }
+  100%     { transform: translateX(0); }
+}
+
+/* ===== 5. Lời chào ===== */
+.hero {
+  text-align: center;
+  padding: 32px 20px 16px;
+}
+
+.hero h3 {
+  font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+  margin-bottom: 8px;
+}
+
+.hero p {
+  font-size: 0.95rem;
+  color: #9C8070;
+}
+
+/* ===== 6. Danh mục sản phẩm (Grid) ===== */
+.deco {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 28px 40px;
+}
+
+.deco figure {
+  background-color: #fff;
+  border: 1px solid #D4B89A;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.deco figure:hover {
+  box-shadow: 0 4px 12px rgba(212, 184, 154, 0.5);
+}
+
+.deco figure img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.deco figcaption {
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.deco figcaption a {
+  color: #5C4A3A;
+  text-decoration: none;
+}
+
+.deco figcaption a:hover { text-decoration: underline; }
+
+/* ===== 7. Footer (Flexbox) ===== */
+footer {
+  background-color: #E8D5C4;
+  border-top: 3px solid #D4B89A;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px 28px 14px;
+}
+
+.footer-brand {
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.footer-sub {
+  font-size: 0.75rem;
+  color: #9C8070;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.footer-links a {
+  color: #5C4A3A;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.footer-links a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  background-color: #D4B89A;
+  padding: 8px 28px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+
+
+
+/* ===== Menu ☰ trên điện thoại ===== */
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.nav-burger { display: none; }
+
+@media (max-width: 860px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 8px 14px;
+    position: relative;
+  }
+
+  .nav-brand { font-size: 18px; }
+
+  .nav-burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 26px;
+    line-height: 1;
+    color: #5C4A3A;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-burger::before { content: "\2630"; }
+  .nav-toggle:checked + .nav-burger::before { content: "\2715"; }
+  .nav-burger:hover { background-color: #F5EDE4; }
+  .nav-toggle:focus-visible + .nav-burger { outline: 3px solid #D4B89A; }
+
+  .nav-links,
+  .login-bar { display: none; width: 100%; }
+
+  .nav-toggle:checked ~ .nav-links,
+  .nav-toggle:checked ~ .login-bar { display: flex; }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin-top: 6px;
+    border-top: 1px solid #D4B89A;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    font-size: 15px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(212, 184, 154, 0.6);
+  }
+
+  .login-bar {
+    justify-self: auto;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    font-size: 15px;
+
+
+  }
+}
+
+@media (max-width: 768px) {
+  input:not([type="radio"]):not([type="checkbox"]),
+  select,
+  textarea { font-size: 16px !important; }
+}
+
+
+
+
+
+/* ===== 8. Responsive ===== */
+/* Máy tính bảng: 769px - 991px -> 3 cột */
+@media (min-width: 769px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+ 
+/* Máy tính: từ 992px -> 4 cột */
+@media (min-width: 992px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Máy tính bảng */
+@media (max-width: 1024px) {
+  nav { padding: 12px 20px; }
+  .nav-brand { font-size: 24px; }
+  .nav-links a { font-size: 0.875rem; padding: 6px 10px; }
+  .login-bar { font-size: 0.8rem; }
+
+  .deco { gap: 16px; padding: 16px 20px 32px; }
+  .deco figure img { height: 200px; }
+}
+
+/* Điện thoại */
+@media (max-width: 768px) {
+  nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 8px 14px;
+  }
+
+  /* Logo cùng kích thước với trang Liên Hệ trên điện thoại */
+  .nav-brand { font-size: 18px; }
+
+  /* Menu xổ xuống theo chiều dọc và dùng cỡ chữ 15px */
+  .nav-links {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 0;
+  }
+  .nav-links a { font-size: 15px; padding: 13px 10px; }
+
+  .search-box { padding: 10px 14px; }
+  .search-form button { padding: 10px 16px; }
+
+  .deco { grid-template-columns: 1fr; padding: 16px; }
+  .deco figure img { height: 180px; }
+
+  .footer-links { gap: 10px; }
+
+
+
+}
+</style>
+<link rel="stylesheet" href="css/style-nav.css">
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<header>
+  <nav>
+    <a class="nav-brand" href="index.html">🌸 Tiệm của Bơ</a>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Mở hoặc đóng menu">
+   <label for="nav-toggle" class="nav-burger" aria-hidden="true"></label>
+    <div class="nav-links">
+      <a href="index.html" class="active">Trang Chủ</a>
+      <a href="html/gioi-thieu.html">Giới Thiệu</a>
+      <a href="html/san-pham.html">Sản Phẩm</a>
+      <a href="html/lien-he.html">Liên Hệ</a>
+    </div>
+
+    <div class="login-bar">
+      
+      <a href="html/sign-in.html">Sign In / Sign Up</a>
+    </div>
+       
+
+  </nav>
+
+  <!-- ===== Thanh tìm kiếm ===== -->
+  <div class="search-box">
+    <form class="search-form" id="searchForm" action="html/san-pham.html" method="get" autocomplete="off">
+      <input type="search" id="searchInput" name="q" placeholder=" Tìm sản phẩm: tranh, đèn học, gương..." aria-label="Tìm sản phẩm">
+      <button type="submit">Tìm kiếm</button>
+      <div class="search-suggest" id="searchSuggest"></div>
+    </form>
+  </div>
+</header>
+
+<main>
+  <div class="slider">
+    <div class="slides">
+      <img src="assets/h1.png" alt="Tiệm của Bơ">
+      <img src="assets/h2.jpg" alt="Không gian decor ấm áp">
+      <img src="assets/h3.jpg" alt="Góc trang trí nhỏ xinh">
+    </div>
+  </div>
+
+  <section class="hero">
+    <h3>🌷 Chào mừng đến với Tiệm của Bơ 🌷</h3>
+    <p>Những món đồ decor nhỏ xinh giúp góc học tập và căn phòng của bạn trở nên ấm áp hơn.</p>
+  </section>
+
+  <section class="deco">
+    <figure>
+      <a href="html/san-pham-ban.html"><img src="assets/ban.png" alt="Decor bàn"></a>
+      <figcaption><a href="html/san-pham-ban.html">Các sản phẩm decor bàn</a></figcaption>
+    </figure>
+    <figure>
+      <a href="html/san-pham-tuong.html"><img src="assets/tuog.png" alt="Decor tường"></a>
+      <figcaption><a href="html/san-pham-tuong.html">Các sản phẩm decor tường</a></figcaption>
+    </figure>
+    <figure>
+      <a href="html/san-pham-phong.html"><img src="assets/phong.png" alt="Decor phòng"></a>
+      <figcaption><a href="html/san-pham-phong.html">Các sản phẩm decor phòng</a></figcaption>
+    </figure>
+    <figure>
+      <a href="html/san-pham-hoctap.html"><img src="assets/gau.png" alt="Decor góc học tập"></a>
+      <figcaption><a href="html/san-pham-hoctap.html">Các sản phẩm decor góc học tập</a></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🌸 Tiệm của Bơ</div>
+      <div class="footer-sub">Mang vẻ đẹp vào không gian sống của bạn</div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Trang Chủ</a>
+      <a href="html/gioi-thieu.html">Giới Thiệu</a>
+      <a href="html/san-pham.html">Sản Phẩm</a>
+      <a href="html/lien-he.html">Liên Hệ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">Tiệm Của Bơ @2026</div>
+</footer>
+
+<!-- lib.js chứa danh sách sản phẩm + hàm tìm kiếm (searchProducts) -->
+<script src="js/user.js"></script>
+<script src="js/lib.js"></script>
+<script>
+  // Đổi "Sign In / Sign Up" thành "Xin chào, tên" (hoặc "Quản trị") khi đã đăng nhập
+  if (typeof UserLib !== "undefined") UserLib.renderLoginBar(".login-bar a", "html/");
+
+  (function () {
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const box = document.getElementById("searchSuggest");
+    const MAX = 6; // số gợi ý tối đa
+
+    if (typeof searchProducts === "undefined") {
+      console.error("Không tìm thấy lib.js - hãy kiểm tra đường dẫn js/lib.js");
+    }
+
+    // Ảnh trong lib.js viết cho thư mục html/ ("../assets/..."), ở trang chủ phải bỏ "../"
+    const fixPath = (p) => p.replace(/^\.\.\//, "");
+    const money = (n) => n.toLocaleString("vi-VN") + " VND";
+
+    function goSearch(keyword) {
+      window.location.href = "html/san-pham.html" + (keyword ? "?q=" + encodeURIComponent(keyword) : "");
+    }
+
+    function render() {
+      const keyword = input.value.trim();
+      box.innerHTML = "";
+
+      if (keyword === "" || typeof searchProducts === "undefined") {
+        box.style.display = "none";
+        return;
+      }
+
+      const result = searchProducts(keyword);
+
+      if (result.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "sg-empty";
+        empty.textContent = "Không tìm thấy sản phẩm phù hợp.";
+        box.appendChild(empty);
+      } else {
+        result.slice(0, MAX).forEach(function (p) {
+          const a = document.createElement("a");
+          a.className = "sg-item";
+          a.href = "html/chi-tiet.html?id=" + p.id;
+
+          const img = document.createElement("img");
+          img.src = fixPath(p.img);
+          img.alt = p.name;
+
+          const name = document.createElement("span");
+          name.className = "sg-name";
+          name.textContent = p.name;
+
+          const price = document.createElement("span");
+          price.className = "sg-price";
+          price.textContent = money(p.price);
+
+          a.append(img, name, price);
+          box.appendChild(a);
+        });
+
+        if (result.length > MAX) {
+          const more = document.createElement("a");
+          more.className = "sg-more";
+          more.href = "html/san-pham.html?q=" + encodeURIComponent(keyword);
+          more.textContent = "Xem tất cả " + result.length + " kết quả »";
+          box.appendChild(more);
+        }
+      }
+      box.style.display = "block";
+    }
+
+    // Gõ đến đâu gợi ý đến đó
+    input.addEventListener("input", render);
+    input.addEventListener("focus", render);
+
+    // Bấm Enter hoặc nút "Tìm kiếm" -> sang trang sản phẩm với kết quả lọc
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      goSearch(input.value.trim());
+    });
+
+    // Bấm ra ngoài hoặc nhấn Esc -> đóng gợi ý
+    document.addEventListener("click", function (e) {
+      if (!form.contains(e.target)) box.style.display = "none";
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") box.style.display = "none";
+    });
+  })();
+</script>
+
+</body>
+</html>

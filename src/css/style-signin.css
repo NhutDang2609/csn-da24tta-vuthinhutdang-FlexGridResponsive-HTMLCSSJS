@@ -1,0 +1,224 @@
+body {
+  background-color: #FAF6F1;
+  color: #5C4A3A;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+nav {
+  background-color: #E8D5C4;
+  padding: 14px 28px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #D4B89A;
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: bold;
+  color: #5C4A3A;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.spacer { width: 200px; }
+
+nav a {
+  color: #5C4A3A;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+nav a:hover, nav a.active {
+  background-color: #F5EDE4;
+}
+
+.page-title {
+  text-align: center;
+  padding: 36px 20px 10px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #6B4F4F;
+  border-bottom: 2px solid #F7C5CC;
+  margin: 0 28px;
+}
+
+.container {
+  width: 60%;
+  margin: 5% auto;
+  display: flex;
+  justify-content: center;
+}
+
+#frmLogin {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #F7C5CC;
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #a07070;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #F7C5CC;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #6B4F4F;
+  background: #FFF8F5;
+  outline: none;
+  transition: border 0.2s;
+  font-family: Arial, sans-serif;
+}
+
+.form-group input:focus {
+  border-color: #e8a8b0;
+  background: #fff;
+}
+
+.button {
+  width: 48%;
+  padding: 10px;
+  background-color: #E8D5C4;
+  border: none;
+  border-radius: 8px;
+  color: #6B4F4F;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+
+.button:hover { background-color: #F5EDE4; }
+
+footer {
+  background-color: #E8D5C4;
+  border-top: 3px solid #D4B89A;
+  margin-top: auto;
+}
+
+.footer-inner {
+  padding: 20px 28px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-brand { font-weight: bold; font-size: 17px; color: #5C4A3A; margin-bottom: 4px; }
+.footer-sub { font-size: 12px; color: #9C8070; }
+.footer-links { display: flex; gap: 16px; align-items: center; }
+.footer-links a { color: #5C4A3A; text-decoration: none; font-size: 13px; }
+.footer-links a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  background-color: #D4B89A;
+  padding: 8px 28px;
+  font-size: 12px;
+  color: #5C4A3A;
+  text-align: center;
+}
+
+/* Máy tính bảng: 769px - 991px -> 3 cột */
+@media (min-width: 769px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+ 
+/* Máy tính: từ 992px -> 4 cột */
+@media (min-width: 992px) {
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Máy tính bảng */
+@media (max-width: 1024px) {
+  nav { padding: 12px 20px; }
+  .nav-brand { font-size: 1.25rem; }
+  .nav-links a { font-size: 0.875rem; padding: 6px 10px; }
+  .login-bar { font-size: 0.8rem; }
+
+  .deco { gap: 16px; padding: 16px 20px 32px; }
+  .deco figure img { height: 200px; }
+}
+
+
+  
+@media (max-width: 768px) {
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .nav-brand {
+    font-size: 16px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .container {
+    width: 95%;
+    margin: 20px auto;
+  }
+
+  #frmLogin {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .form-group input {
+    width: 100%;
+  }
+
+  .button {
+    width: 48%;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <title>ĐĂNG NHẬP</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/style-signin.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style-nav.css">
+
+	
+  </head>
+  <body>
+
+    <nav>
+      <a class="nav-brand" href="../index.html">🌸 Tiệm của Bơ</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Mở hoặc đóng menu">
+   <label for="nav-toggle" class="nav-burger" aria-hidden="true"></label>
+  <div class="nav-links">
+    <a href="../index.html">Trang Chủ</a>
+    <a href="gioi-thieu.html">Giới Thiệu</a>
+    <a href="san-pham.html">Sản Phẩm</a>
+  
+    <a href="lien-he.html">Liên Hệ</a>
+</div>
+    </nav>
+<h3 class="page-title">Đăng Nhập </h3>
+    <div class="container d-flex justify-content-center">
+      <form id="frmLogin">
+        
+
+        <div id="alertMsg" style="display:none;"></div>
+
+        <div class="form-group">
+          <label for="txtUsername">Tên đăng nhập (Email):</label>
+          <input class="form-control" type="text" id="txtUsername"
+                 name="txtUsername" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="txtPassword">Mật khẩu:</label>
+          <input class="form-control" type="password" id="txtPassword"
+                 name="txtPassword" placeholder="Nhập mật khẩu" required>
+        </div>
+
+        <input class="button" type="submit" id="sbLogin" name="sbLogin" value="Đăng nhập">
+        <a href="sign-up.html"><input class="button" type="button" value="Đăng ký"></a>
+      </form>
+    </div>
+
+   <footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🌸 Tiệm của Bơ</div>
+      <div class="footer-sub">Mang vẻ đẹp vào không gian sống của bạn</div>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Trang Chủ</a>
+	<a href="gioi-thieu.html">Giới Thiệu</a>
+      <a href="san-pham.html">Sản Phẩm</a>
+      <a href="lien-he.html">Liên Hệ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">Tiệm Của Bơ @2026</div>
+</footer>
+    
+    <script src="../js/admin.js"></script>
+    <script src="../js/user.js"></script>
+    <script>
+      if (typeof UserLib === "undefined") {
+        alert("Không tải được file user.js!\nHãy kiểm tra file có nằm ở thư mục js/ (cùng cấp với thư mục css/) và tên đúng là user.js.");
+      } else {
+        UserLib.initLoginForm();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <title>ĐĂNG KÝ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style-signup.css">
+    <script src="../js/user.js"></script>
+      <link rel="stylesheet" href="../css/style-nav.css">
+
+  </head>
+  <body>
+
+   <nav>
+  <a class="nav-brand" href="../index.html">🌸 Tiệm của Bơ</a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Mở hoặc đóng menu">
+   <label for="nav-toggle" class="nav-burger" aria-hidden="true"></label>
+  <div class="nav-links">
+    <a href="../index.html">Trang Chủ</a>
+    <a href="gioi-thieu.html">Giới Thiệu</a>
+    <a href="san-pham.html">Sản Phẩm</a>
+  
+    <a href="lien-he.html">Liên Hệ</a>
+  </div>
+</nav>
+
+<h2 class="page-title">Đăng Ký</h2>
+
+<div class="container d-flex justify-content-around">
+      <form id="frmRegister">
+        
+        <div class="form-group">
+          <label for="txtHoTen"><b>Họ tên:</b></label>
+          <input class="form-control" type="text" id="txtHoTen"
+                 name="txtHoTen" placeholder="Nguyễn Văn A" required>
+        </div>
+
+        <div class="form-group">
+          <label for="txtEmail"><b>Email:</b></label>
+          <input class="form-control" type="email" id="txtEmail"
+                 name="txtEmail" placeholder="example@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label><b>Giới tính:</b></label>
+          <div class="rdgioitinh">
+            <label><input type="radio" name="rdGioiTinh" value="Nam" required> Nam</label>
+            <label><input type="radio" name="rdGioiTinh" value="Nữ" required> Nữ</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="txtDT"><b>Số điện thoại:</b></label>
+          <input class="form-control" type="number" id="txtDT"
+                 name="txtDT" placeholder="0912345678" required>
+        </div>
+
+        <div class="form-group">
+          <label for="txtPassword"><b>Mật khẩu:</b></label>
+          <input class="form-control" type="password" id="txtPassword"
+                 name="txtPassword" placeholder="Nhập mật khẩu" required>
+        </div>
+
+        <div class="form-group">
+          <label for="txtConfirmPassword"><b>Xác nhận mật khẩu:</b></label>
+          <input class="form-control" type="password" id="txtConfirmPassword"
+                 name="txtConfirmPassword" placeholder="Nhập lại mật khẩu" required>
+        </div>
+
+        <div>
+          <input class="button" type="submit" id="sbRegister"
+                 name="sbRegister" value="Đăng ký">
+        </div>
+      </form>
+    </div>
+
+    <footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">🌸 Tiệm của Bơ</div>
+      <div class="footer-sub">Mang vẻ đẹp vào không gian sống của bạn</div>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Trang Chủ</a>
+	    <a href="gioi-thieu.html">Giới Thiệu</a>
+      <a href="san-pham.html">Sản Phẩm</a>
+      <a href="lien-he.html">Liên Hệ</a>
+    </div>
+  </div>
+</div>
+
+  <div class="footer-bottom">Tiệm Của Bơ @2026</div>
+</footer>
+   
+    <script>
+      UserLib.initRegisterForm();
+    </script>
+  </body>
+</html>
